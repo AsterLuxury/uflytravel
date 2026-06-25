@@ -1,0 +1,391 @@
+﻿<!DOCTYPE html>
+<html lang="ku">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UFLY TRAVEL &mdash; Premium Travel & Tourism</title>
+  <meta name="description" content="UFLY TRAVEL - Premier travel agency in Duhok, Kurdistan. International flight tickets, visa processing, cargo shipping, and study abroad consulting." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* ===== RESET & BASE ===== */
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #0A1628;
+      color: #fff;
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+    :root {
+      --primary: #0A1628;
+      --primary-light: #162A45;
+      --accent: #F5A623;
+      --accent2: #E85D2C;
+      --gold: #D4A843;
+      --white: #ffffff;
+      --gray-300: #B0BEC5;
+      --gray-400: #90A4AE;
+      --glass-bg: rgba(255,255,255,0.06);
+      --glass-border: rgba(255,255,255,0.08);
+      --radius-md: 12px;
+      --radius-lg: 20px;
+      --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+
+    /* ===== LOADER ===== */
+    #loader {
+      position: fixed; inset: 0; z-index: 9999;
+      background: var(--primary);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      transition: opacity 0.5s ease, visibility 0.5s ease;
+    }
+    #loader.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+    .loader-ring {
+      width: 56px; height: 56px; border-radius: 50%;
+      border: 4px solid rgba(245,166,35,0.15);
+      border-top-color: var(--accent);
+      animation: spin 0.8s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .loader-text {
+      font-family: 'Playfair Display', serif; font-size: 1.4rem;
+      background: linear-gradient(135deg, var(--accent), var(--gold));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: pulse-text 1.5s ease-in-out infinite;
+      margin-top: 16px;
+    }
+    @keyframes pulse-text {
+      0%, 100% { opacity: 0.7; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.05); }
+    }
+
+    /* ===== NAVBAR ===== */
+    .navbar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      padding: 8px 0; transition: var(--transition);
+    }
+    .navbar.scrolled {
+      background: rgba(10,22,40,0.94);
+      backdrop-filter: blur(20px) saturate(1.4);
+      -webkit-backdrop-filter: blur(20px) saturate(1.4);
+      box-shadow: 0 4px 30px rgba(0,0,0,0.3);
+      padding: 2px 0;
+    }
+    .navbar .container { display: flex; align-items: center; justify-content: space-between; }
+    .nav-left { display: flex; align-items: center; gap: 12px; }
+    .nav-logo-link { display: flex; align-items: center; }
+    .nav-logo-link img { height: 140px; width: auto; transition: var(--transition); filter: drop-shadow(0 6px 30px rgba(245,166,35,0.25)) brightness(1.4); }
+    .navbar.scrolled .nav-logo-link img { height: 80px; }
+    .nav-links { display: flex; align-items: center; gap: 28px; list-style: none; }
+    .nav-links a { font-size: 0.88rem; font-weight: 500; color: rgba(255,255,255,0.75); transition: var(--transition); position: relative; letter-spacing: 0.3px; }
+    .nav-links a::after { content: ''; position: absolute; bottom: -4px; left: 0; width: 0; height: 2px; background: var(--accent); transition: var(--transition); }
+    .nav-links a:hover { color: var(--white); }
+    .nav-links a:hover::after { width: 100%; }
+    .nav-cta { padding: 10px 24px; background: linear-gradient(135deg, var(--accent), var(--accent2)); border-radius: 50px; font-weight: 600; font-size: 0.85rem; color: var(--white) !important; transition: var(--transition); box-shadow: 0 4px 20px rgba(245,166,35,0.3); }
+    .nav-cta::after { display: none !important; }
+    .nav-cta:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(245,166,35,0.4); }
+    .lang-switcher { display: flex; gap: 4px; background: rgba(255,255,255,0.06); border-radius: 8px; padding: 3px; }
+    .lang-btn { border: none; background: transparent; color: rgba(255,255,255,0.4); cursor: pointer; font-size: 0.75rem; font-weight: 700; padding: 5px 12px; border-radius: 6px; transition: var(--transition); font-family: inherit; }
+    .lang-btn.active { background: var(--accent); color: var(--primary); box-shadow: 0 2px 8px rgba(245,166,35,0.3); }
+    .lang-btn:hover { color: rgba(255,255,255,0.8); }
+    .nav-right { display: flex; align-items: center; gap: 12px; }
+    .hamburger { display: none; flex-direction: column; justify-content: center; gap: 5px; width: 32px; height: 32px; cursor: pointer; background: none; border: none; padding: 4px; z-index: 1001; }
+    .hamburger span { display: block; height: 2px; background: var(--white); border-radius: 2px; transition: var(--transition); }
+    .hamburger.active span:nth-child(1) { transform: rotate(45deg) translate(5px,5px); }
+    .hamburger.active span:nth-child(2) { opacity: 0; }
+    .hamburger.active span:nth-child(3) { transform: rotate(-45deg) translate(5px,-5px); }
+    .mobile-overlay { position: fixed; inset: 0; z-index: 998; background: rgba(0,0,0,0.6); opacity: 0; visibility: hidden; transition: var(--transition); }
+    .mobile-overlay.show { opacity: 1; visibility: visible; }
+    .mobile-menu { position: fixed; top: 0; right: 0; width: 280px; height: 100vh; z-index: 999; background: linear-gradient(180deg, #0F2340, #0A1628); padding: 100px 32px 32px; display: flex; flex-direction: column; gap: 24px; transform: translateX(100%); transition: transform 0.4s cubic-bezier(0.4,0,0.2,1); border-left: 1px solid rgba(255,255,255,0.06); }
+    .mobile-menu.open { transform: translateX(0); }
+    .mobile-menu a { font-size: 1.1rem; font-weight: 500; color: rgba(255,255,255,0.7); transition: var(--transition); }
+    .mobile-menu a:hover { color: var(--accent); }
+    html.rtl .mobile-menu { right: auto; left: 0; transform: translateX(-100%); border-left: none; border-right: 1px solid rgba(255,255,255,0.06); }
+    html.rtl .mobile-menu.open { transform: translateX(0); }
+
+    .hero { min-height: 100vh; position: relative; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+    .hero-slideshow { position: absolute; inset: 0; z-index: 0; }
+    .hero-slide { position: absolute; inset: 0; background-size: cover; background-position: center; opacity: 0; transition: opacity 1.5s ease; }
+    .hero-slide.active { opacity: 1; }
+    .hero-overlay-gradient { position: absolute; inset: 0; z-index: 1; background: linear-gradient(135deg, rgba(10,22,40,0.92) 0%, rgba(10,22,40,0.65) 40%, rgba(10,22,40,0.4) 100%); }
+    .hero-content { position: relative; z-index: 2; text-align: center; padding: 40px 24px; max-width: 900px; }
+    .hero-badge { display: inline-flex; align-items: center; gap: 8px; padding: 8px 20px; border-radius: 50px; background: rgba(245,166,35,0.12); border: 1px solid rgba(245,166,35,0.2); font-size: 0.8rem; font-weight: 600; color: var(--accent); letter-spacing: 0.5px; margin-top: 80px; margin-bottom: 24px; }
+    .hero-badge .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); animation: pulse-dot 2s infinite; }
+    @keyframes pulse-dot { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+    .hero-logo-large { margin-bottom: 8px; }
+    .hero-logo-large img { height: 400px; width: auto; margin: 0 auto; filter: drop-shadow(0 20px 80px rgba(245,166,35,0.2)); }
+    .hero-title { font-family: 'Playfair Display', serif; font-size: clamp(2.5rem, 6vw, 4.5rem); font-weight: 800; line-height: 1.1; margin-bottom: 20px; }
+    .hero-title .highlight { background: linear-gradient(135deg, var(--accent), var(--accent2), var(--gold)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .hero-sub { font-size: 1.1rem; color: var(--gray-400); max-width: 650px; margin: 0 auto 32px; line-height: 1.7; font-weight: 300; }
+    .hero-actions { display: flex; align-items: center; justify-content: center; gap: 16px; flex-wrap: wrap; }
+    .btn-primary { display: inline-flex; align-items: center; gap: 10px; padding: 16px 32px; border-radius: 50px; background: linear-gradient(135deg, var(--accent), var(--accent2)); font-weight: 700; font-size: 0.95rem; color: var(--white); transition: var(--transition); box-shadow: 0 4px 20px rgba(245,166,35,0.3); }
+    .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 8px 30px rgba(245,166,35,0.45); }
+    .btn-secondary { display: inline-flex; align-items: center; gap: 10px; padding: 16px 32px; border-radius: 50px; border: 1.5px solid rgba(255,255,255,0.15); font-weight: 600; font-size: 0.95rem; color: var(--white); transition: var(--transition); }
+    .btn-secondary:hover { background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.3); transform: translateY(-3px); }
+    .btn-location { display: inline-flex; align-items: center; gap: 8px; padding: 14px 24px; border-radius: 50px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); font-size: 0.85rem; color: var(--gray-300); transition: var(--transition); }
+    .btn-location:hover { background: rgba(255,255,255,0.1); transform: translateY(-3px); }
+    .btn-location svg { width: 18px; height: 18px; flex-shrink: 0; }
+    .hero-stats { display: flex; justify-content: center; gap: 48px; margin-top: 48px; flex-wrap: wrap; }
+    .stat-item { text-align: center; }
+    .stat-number { font-size: 2.2rem; font-weight: 800; background: linear-gradient(135deg, var(--accent), var(--gold)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; line-height: 1.2; }
+    .stat-label { font-size: 0.85rem; color: rgba(255,255,255,0.5); font-weight: 400; margin-top: 4px; }
+    .destination-indicator { position: absolute; bottom: 32px; left: 50%; transform: translateX(-50%); z-index: 3; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+    .destination-indicator .exploring-text { font-size: 0.7rem; color: rgba(255,255,255,0.4); font-weight: 500; letter-spacing: 2px; text-transform: uppercase; }
+    .destination-indicator .city-name { font-size: 1rem; color: rgba(255,255,255,0.9); font-weight: 600; letter-spacing: 3px; }
+    .destination-dots { display: flex; gap: 8px; margin-top: 4px; }
+    .dest-dot { width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,0.2); cursor: pointer; transition: var(--transition); border: none; }
+    .dest-dot.active { background: var(--accent); box-shadow: 0 0 12px rgba(245,166,35,0.5); width: 24px; border-radius: 4px; }
+    .section { padding: 120px 0; position: relative; scroll-margin-top: 90px; }
+    .section-header { text-align: center; margin-bottom: 60px; }
+    .section-label { display: inline-block; padding: 6px 18px; border-radius: 50px; background: rgba(245,166,35,0.12); border: 1px solid rgba(245,166,35,0.2); font-size: 0.8rem; font-weight: 600; color: var(--accent); letter-spacing: 1px; text-transform: uppercase; margin-bottom: 16px; }
+    .section-title { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 5vw, 3.2rem); font-weight: 700; color: var(--white); margin-bottom: 16px; line-height: 1.2; }
+    .section-sub { font-size: 1.05rem; color: var(--gray-400); max-width: 600px; margin: 0 auto; line-height: 1.7; font-weight: 300; }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+    .about-image { position: relative; border-radius: var(--radius-lg); overflow: hidden; aspect-ratio: 4/3; background: var(--primary-light); }
+    .about-image img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; }
+    .about-image:hover img { transform: scale(1.05); }
+    .about-image::after { content: ''; position: absolute; inset: 0; background: linear-gradient(135deg, transparent 40%, rgba(245,166,35,0.1)); pointer-events: none; }
+    .about-image .exp-badge { position: absolute; bottom: -20px; right: -20px; z-index: 2; background: linear-gradient(135deg, var(--accent), var(--accent2)); padding: 24px; border-radius: var(--radius-md); text-align: center; box-shadow: 0 8px 30px rgba(245,166,35,0.3); min-width: 120px; }
+    .about-image .exp-badge .num { font-size: 2rem; font-weight: 800; display: block; line-height: 1; }
+    .about-image .exp-badge .txt { font-size: 0.65rem; font-weight: 500; opacity: 0.9; margin-top: 4px; text-transform: uppercase; letter-spacing: 0.5px; }
+    .about-text h3 { font-family: 'Playfair Display', serif; font-size: 1.5rem; margin-bottom: 16px; color: var(--white); }
+    .about-text p { color: var(--gray-400); line-height: 1.8; margin-bottom: 16px; font-size: 0.95rem; }
+    .about-features { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 24px; }
+    .about-feature { display: flex; align-items: center; gap: 10px; font-size: 0.9rem; color: rgba(255,255,255,0.8); }
+    .about-feature .check { width: 20px; height: 20px; border-radius: 50%; background: rgba(34,197,94,0.15); display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 0.65rem; }
+    #services { background: linear-gradient(180deg, var(--primary) 0%, #0D1B2A 100%); }
+    .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 24px; }
+    .service-card { background: var(--glass-bg); border: 1px solid var(--glass-border); border-radius: var(--radius-lg); padding: 36px 28px; transition: var(--transition); position: relative; overflow: hidden; backdrop-filter: blur(12px); cursor: default; }
+    .service-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, var(--accent), var(--accent2)); opacity: 0; transition: var(--transition); }
+    .service-card:hover { transform: translateY(-8px); background: rgba(255,255,255,0.1); border-color: rgba(245,166,35,0.3); box-shadow: 0 20px 60px rgba(0,0,0,0.3); }
+    .service-card:hover::before { opacity: 1; }
+    .service-icon { width: 64px; height: 64px; border-radius: var(--radius-md); background: linear-gradient(135deg, rgba(245,166,35,0.15), rgba(232,93,44,0.1)); display: flex; align-items: center; justify-content: center; margin-bottom: 20px; font-size: 1.8rem; }
+    .service-card h3 { font-size: 1.3rem; font-weight: 700; margin-bottom: 12px; }
+    .service-card p { color: var(--gray-400); font-size: 0.9rem; line-height: 1.7; }
+    .service-list { margin-top: 16px; list-style: none; }
+    .service-list li { display: flex; align-items: center; gap: 8px; font-size: 0.85rem; color: rgba(255,255,255,0.65); padding: 6px 0; }
+    .service-list li::before { content: '\2713'; color: var(--accent); font-weight: 700; }
+    #destinations { background: #0B1A2F; }
+    .destinations-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
+    .dest-card { position: relative; border-radius: var(--radius-md); overflow: hidden; aspect-ratio: 4/5; cursor: pointer; }
+    .dest-card img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; }
+    .dest-card:hover img { transform: scale(1.1); }
+    .dest-card .dest-overlay { position: absolute; inset: 0; background: linear-gradient(0deg, rgba(0,0,0,0.7) 0%, transparent 50%); display: flex; flex-direction: column; justify-content: flex-end; padding: 24px; }
+    .dest-card .dest-overlay h4 { font-size: 1.2rem; font-weight: 700; margin-bottom: 4px; }
+    .dest-card .dest-overlay p { font-size: 0.8rem; color: rgba(255,255,255,0.65); }
+    #testimonials { background: linear-gradient(180deg, #0B1A2F 0%, var(--primary) 100%); overflow: hidden; }
+    .testimonials-track { display: flex; gap: 24px; animation: scroll-testimonials 35s linear infinite; width: max-content; }
+    @keyframes scroll-testimonials { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+    .testimonial-card { min-width: 350px; padding: 32px; background: var(--glass-bg); border: 1px solid var(--glass-border); border-radius: var(--radius-lg); backdrop-filter: blur(12px); }
+    .testimonial-card .stars { color: var(--accent); font-size: 1.1rem; margin-bottom: 12px; letter-spacing: 2px; }
+    .testimonial-card blockquote { color: rgba(255,255,255,0.8); font-size: 0.92rem; line-height: 1.7; font-style: italic; margin-bottom: 16px; }
+    .testimonial-author { display: flex; align-items: center; gap: 12px; }
+    .avatar { width: 44px; height: 44px; border-radius: 50%; background: linear-gradient(135deg, var(--accent), var(--accent2)); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 1rem; flex-shrink: 0; }
+    .testimonial-author .info { display: flex; flex-direction: column; }
+    .testimonial-author .info strong { font-size: 0.92rem; }
+    .testimonial-author .info span { font-size: 0.75rem; color: rgba(255,255,255,0.4); }
+    .cta-banner { background: linear-gradient(135deg, rgba(245,166,35,0.1), rgba(232,93,44,0.05)); border: 1px solid rgba(245,166,35,0.15); border-radius: var(--radius-lg); padding: 60px 40px; text-align: center; }
+    .cta-banner h2 { font-family: 'Playfair Display', serif; font-size: clamp(1.6rem, 4vw, 2.6rem); font-weight: 700; margin-bottom: 12px; }
+    .cta-banner p { color: var(--gray-400); margin-bottom: 24px; font-size: 1rem; }
+    #contact { background: linear-gradient(180deg, var(--primary) 0%, #0B1A2F 100%); }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 48px; }
+    .contact-info-section h3 { font-family: 'Playfair Display', serif; font-size: 1.4rem; margin-bottom: 8px; }
+    .contact-info-section > p { color: var(--gray-400); font-size: 0.9rem; margin-bottom: 24px; }
+    .contact-item { display: flex; align-items: flex-start; gap: 14px; margin-bottom: 20px; }
+    .icon-box { width: 44px; height: 44px; border-radius: var(--radius-md); flex-shrink: 0; background: rgba(245,166,35,0.1); border: 1px solid rgba(245,166,35,0.12); display: flex; align-items: center; justify-content: center; font-size: 1.2rem; }
+    .contact-item .detail h4 { font-size: 0.85rem; font-weight: 600; margin-bottom: 2px; color: rgba(255,255,255,0.6); }
+    .contact-item .detail p { font-size: 0.95rem; color: rgba(255,255,255,0.85); }
+    .contact-item .detail a { color: var(--accent); transition: var(--transition); }
+    .contact-item .detail a:hover { opacity: 0.8; }
+    .contact-form-section { background: var(--glass-bg); border: 1px solid var(--glass-border); border-radius: var(--radius-lg); padding: 36px; backdrop-filter: blur(12px); }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .form-group { margin-bottom: 16px; }
+    .form-group label { display: block; font-size: 0.82rem; font-weight: 500; color: rgba(255,255,255,0.6); margin-bottom: 6px; }
+    .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 12px 16px; border-radius: var(--radius-md); background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); color: var(--white); font-size: 0.92rem; font-family: inherit; transition: var(--transition); outline: none; }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 2px rgba(245,166,35,0.1); }
+    .form-group input::placeholder, .form-group textarea::placeholder { color: rgba(255,255,255,0.25); }
+    .form-group select { appearance: none; cursor: pointer; }
+    .form-group select option { background: #0F2340; color: var(--white); }
+    .form-group textarea { resize: vertical; min-height: 120px; }
+    .btn-submit { display: inline-flex; align-items: center; gap: 10px; padding: 14px 32px; border-radius: 50px; border: none; background: linear-gradient(135deg, var(--accent), var(--accent2)); font-weight: 700; font-size: 0.95rem; color: var(--white); cursor: pointer; transition: var(--transition); font-family: inherit; box-shadow: 0 4px 20px rgba(245,166,35,0.3); }
+    .btn-submit:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(245,166,35,0.4); }
+    .btn-submit svg { width: 16px; height: 16px; }
+    footer { background: #060E1A; padding: 60px 0 0; border-top: 1px solid rgba(255,255,255,0.04); }
+    .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; }
+    .footer-brand img { height: 160px; width: auto; margin-bottom: 16px; filter: drop-shadow(0 2px 12px rgba(0,0,0,0.4)); }
+    .footer-brand p { font-size: 0.85rem; color: var(--gray-400); line-height: 1.7; max-width: 320px; }
+    .footer-col h5 { font-size: 0.95rem; font-weight: 700; margin-bottom: 16px; color: var(--white); }
+    .footer-col ul { list-style: none; }
+    .footer-col ul li { margin-bottom: 10px; }
+    .footer-col ul li a { font-size: 0.85rem; color: var(--gray-400); transition: var(--transition); }
+    .footer-col ul li a:hover { color: var(--accent); }
+    .footer-bottom { display: flex; align-items: center; justify-content: space-between; padding: 24px 0; margin-top: 40px; border-top: 1px solid rgba(255,255,255,0.04); }
+    .footer-bottom p { font-size: 0.8rem; color: rgba(255,255,255,0.3); }
+    .footer-social { display: flex; gap: 8px; }
+    .footer-social a { width: 36px; height: 36px; border-radius: 50%; background: rgba(255,255,255,0.06); display: flex; align-items: center; justify-content: center; font-size: 0.75rem; transition: var(--transition); color: var(--gray-400); text-decoration: none; }
+    .footer-social a:hover { background: var(--accent); color: var(--white); transform: translateY(-3px); }
+    .whatsapp-float { position: fixed; bottom: 24px; right: 24px; z-index: 900; width: 60px; height: 60px; border-radius: 50%; background: #25D366; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 20px rgba(37,211,102,0.4); transition: var(--transition); animation: whatsapp-pulse 2s infinite; }
+    html.rtl .whatsapp-float { right: auto; left: 24px; }
+    .whatsapp-float:hover { transform: scale(1.1); box-shadow: 0 8px 30px rgba(37,211,102,0.5); }
+    @keyframes whatsapp-pulse { 0%, 100% { box-shadow: 0 4px 20px rgba(37,211,102,0.4); } 50% { box-shadow: 0 4px 40px rgba(37,211,102,0.6); } }
+    .reveal { opacity: 0; transform: translateY(40px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .reveal-left { opacity: 0; transform: translateX(-40px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .reveal-left.visible { opacity: 1; transform: translateX(0); }
+    .reveal-right { opacity: 0; transform: translateX(40px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .reveal-right.visible { opacity: 1; transform: translateX(0); }
+    @media (max-width: 1024px) { .about-grid { grid-template-columns: 1fr; gap: 40px; } .about-image { order: -1; } .footer-grid { grid-template-columns: 1fr 1fr; } .hero-logo-large img { height: 280px; } }
+    @media (max-width: 768px) { .nav-links { display: none; } .nav-logo-link img { height: 110px; } .navbar.scrolled .nav-logo-link img { height: 95px; } .hamburger { display: flex; } .hero-stats { gap: 24px; } .contact-grid { grid-template-columns: 1fr; } .form-row { grid-template-columns: 1fr; } .footer-grid { grid-template-columns: 1fr; gap: 30px; } .section { padding: 60px 0; } .services-grid { grid-template-columns: 1fr; } .about-features { grid-template-columns: 1fr; } .testimonial-card { min-width: 280px; } .cta-banner { padding: 40px 24px; } .hero-logo-large img { height: 240px; } }
+    @media (max-width: 480px) { .nav-logo-link img { height: 95px; } .navbar.scrolled .nav-logo-link img { height: 80px; } .hero-title { font-size: 2rem; } .btn-primary, .btn-secondary, .btn-location { width: 100%; justify-content: center; } .hero-logo-large img { height: 200px; } }
+    @media (hover: hover) { .cursor-glow { position: fixed; width: 500px; height: 500px; border-radius: 50%; background: radial-gradient(circle, rgba(245,166,35,0.05) 0%, transparent 70%); pointer-events: none; z-index: 9998; transform: translate(-50%, -50%); transition: opacity 0.3s ease; } }
+  </style>
+</head>
+<body>
+<div id="loader"><div class="loader-ring"></div><div class="loader-text">UFLY TRAVEL</div></div>
+<div class="cursor-glow" id="cursorGlow"></div>
+<nav class="navbar" id="navbar"><div class="container"><div class="nav-left"><a href="#home" class="nav-logo-link"><img src="Logo Ufly.png" alt="UFLY TRAVEL" /></a></div><ul class="nav-links" id="navLinks"><li><a href="#home" data-i18n="nav.home">Home</a></li><li><a href="#about" data-i18n="nav.about">About</a></li><li><a href="#services" data-i18n="nav.services">Services</a></li><li><a href="#destinations" data-i18n="nav.destinations">Destinations</a></li><li><a href="#testimonials" data-i18n="nav.reviews">Reviews</a></li><li><a href="#contact" class="nav-cta" data-i18n="nav.contact">Contact Us</a></li></ul><div class="nav-right"><div class="lang-switcher" id="langSwitcher"><button class="lang-btn active" data-lang="ku">KU</button><button class="lang-btn" data-lang="ar">AR</button><button class="lang-btn" data-lang="en">EN</button></div><button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button></div></div></nav>
+<div class="mobile-overlay" id="mobileOverlay"></div>
+<div class="mobile-menu" id="mobileMenu"><a href="#home" onclick="closeMenu()" data-i18n="nav.home">Home</a><a href="#about" onclick="closeMenu()" data-i18n="nav.about">About</a><a href="#services" onclick="closeMenu()" data-i18n="nav.services">Services</a><a href="#destinations" onclick="closeMenu()" data-i18n="nav.destinations">Destinations</a><a href="#testimonials" onclick="closeMenu()" data-i18n="nav.reviews">Reviews</a><a href="#contact" onclick="closeMenu()" style="color:var(--accent);font-weight:700;" data-i18n="nav.contact">Contact Us</a><div class="lang-switcher" id="mobileLangSwitcher"><button class="lang-btn active" data-lang="ku">KU</button><button class="lang-btn" data-lang="ar">AR</button><button class="lang-btn" data-lang="en">EN</button></div></div>
+
+<section class="hero" id="home">
+  <div class="hero-slideshow" id="heroSlideshow"></div>
+  <div class="hero-overlay-gradient"></div>
+  <div class="hero-content">
+    <div class="hero-badge"><span class="dot"></span><span data-i18n="hero.badge">Premium Travel Agency</span></div>
+    <div class="hero-logo-large"><img src="Logo Ufly.png" alt="UFLY TRAVEL" /></div>
+    <h1 class="hero-title"><span class="highlight">UFLY TRAVEL</span></h1>
+    <p class="hero-sub" data-i18n="hero.sub">Discover seamless travel, reliable cargo shipping, and world-class education consulting &mdash; all under one roof. Based in Duhok, serving the globe.</p>
+    <div class="hero-actions">
+      <a href="#services" class="btn-primary" data-i18n="hero.explore">Explore Services <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      <a href="#contact" class="btn-secondary" data-i18n="hero.getInTouch">Get in Touch <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg></a>
+      <a href="https://maps.google.com/?q=Duhok+Kurdistan+Iraq" target="_blank" class="btn-location" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span data-i18n="hero.viewMapText">View on Google Maps</span></a>
+    </div>
+    <div class="hero-stats"><div class="stat-item"><div class="stat-number">500+</div><div class="stat-label" data-i18n="stats.travelers">Happy Travelers</div></div><div class="stat-item"><div class="stat-number">50+</div><div class="stat-label" data-i18n="stats.partners">Global Partners</div></div><div class="stat-item"><div class="stat-number">15+</div><div class="stat-label" data-i18n="stats.years">Years Experience</div></div><div class="stat-item"><div class="stat-number">30+</div><div class="stat-label" data-i18n="stats.destinations">Destinations</div></div></div>
+  </div>
+  <div class="destination-indicator" id="destIndicator"><span class="exploring-text" data-i18n="hero.exploring">Exploring</span><div class="city-name" id="currentCity">Istanbul, Turkey</div><div class="destination-dots" id="destDots"></div></div>
+</section>
+
+<section class="section" id="about">
+  <div class="container">
+    <div class="section-header reveal"><span class="section-label" data-i18n="about.label">About Us</span><h2 class="section-title" data-i18n="about.title">Elevating Travel Since 2009</h2><p class="section-sub" data-i18n="about.sub">We're more than a travel agency &mdash; we're your global connection for travel, cargo, and education.</p></div>
+    <div class="about-grid">
+      <div class="about-image reveal-left"><img src="https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=800&q=80" alt="Global Travel" loading="lazy" /><div class="exp-badge"><span class="num">15+</span><span class="txt" data-i18n="about.expYears">Years of Excellence</span></div></div>
+      <div class="about-text reveal-right"><h3 data-i18n="about.heading">Your Trusted Partner in Global Mobility</h3><p data-i18n="about.p1">UFLY TRAVEL is a premier travel agency headquartered in Duhok, Kurdistan Region of Iraq. We specialize in international flight tickets, visa processing, hotel bookings, cargo shipping, and study abroad consulting. As the regional partner of Ufly Global LLC (Michigan, USA), we bridge the gap between the Middle East and the world.</p><p data-i18n="about.p2">Whether you're planning a family vacation, expanding your business, shipping goods, or pursuing education overseas &mdash; our team of experienced professionals ensures every journey is smooth, safe, and memorable.</p><div class="about-features"><div class="about-feature"><span class="check">&#10003;</span> <span data-i18n="about.f1">Flight Bookings</span></div><div class="about-feature"><span class="check">&#10003;</span> <span data-i18n="about.f2">Visa Assistance</span></div><div class="about-feature"><span class="check">&#10003;</span> <span data-i18n="about.f3">Cargo & Shipping</span></div><div class="about-feature"><span class="check">&#10003;</span> <span data-i18n="about.f4">Education Consulting</span></div><div class="about-feature"><span class="check">&#10003;</span> <span data-i18n="about.f5">Hotel Reservations</span></div><div class="about-feature"><span class="check">&#10003;</span> <span data-i18n="about.f6">Tour Packages</span></div></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="services">
+  <div class="container">
+    <div class="section-header reveal"><span class="section-label" data-i18n="services.label">What We Offer</span><h2 class="section-title" data-i18n="services.title">Comprehensive Travel Solutions</h2><p class="section-sub" data-i18n="services.sub">From flight tickets to study abroad &mdash; everything you need in one place.</p></div>
+    <div class="services-grid">
+      <div class="service-card reveal"><div class="service-icon">&#9992;</div><h3 data-i18n="services.travel.title">Uflyco Travel</h3><p data-i18n="services.travel.desc">International airline tickets, visa assistance, tour packages, and business travel solutions for individuals and groups.</p><ul class="service-list"><li data-i18n="services.travel.l1">Flight ticket booking</li><li data-i18n="services.travel.l2">Visa application support</li><li data-i18n="services.travel.l3">Tour packages & holidays</li><li data-i18n="services.travel.l4">Business travel management</li><li data-i18n="services.travel.l5">Hotel reservations</li></ul></div>
+      <div class="service-card reveal"><div class="service-icon">&#128230;</div><h3 data-i18n="services.cargo.title">Uflyco Cargo</h3><p data-i18n="services.cargo.desc">International cargo shipping and package forwarding from the USA, Europe, Canada, and beyond to Kurdistan and Iraq.</p><ul class="service-list"><li data-i18n="services.cargo.l1">Air & sea freight</li><li data-i18n="services.cargo.l2">Package forwarding</li><li data-i18n="services.cargo.l3">Customs clearance</li><li data-i18n="services.cargo.l4">Tracking & insurance</li><li data-i18n="services.cargo.l5">Door-to-door delivery</li></ul></div>
+      <div class="service-card reveal"><div class="service-icon">&#127891;</div><h3 data-i18n="services.edu.title">Uflyco Education</h3><p data-i18n="services.edu.desc">University admissions, student visas, scholarships, and study abroad counseling for students seeking global education.</p><ul class="service-list"><li data-i18n="services.edu.l1">University admissions</li><li data-i18n="services.edu.l2">Student visa guidance</li><li data-i18n="services.edu.l3">Scholarship support</li><li data-i18n="services.edu.l4">Health insurance</li><li data-i18n="services.edu.l5">Education consulting</li></ul></div>
+      <div class="service-card reveal"><div class="service-icon">&#128194;</div><h3 data-i18n="services.visa.title">Visa Services</h3><p data-i18n="services.visa.desc">Comprehensive visa application assistance for Schengen, UK, USA, Turkey, UAE, and many other destinations worldwide.</p><ul class="service-list"><li data-i18n="services.visa.l1">Schengen visas</li><li data-i18n="services.visa.l2">US & UK visas</li><li data-i18n="services.visa.l3">Turkish visas</li><li data-i18n="services.visa.l4">UAE & Gulf visas</li><li data-i18n="services.visa.l5">Visa document review</li></ul></div>
+      <div class="service-card reveal"><div class="service-icon">&#127976;</div><h3 data-i18n="services.hotel.title">Hotel Bookings</h3><p data-i18n="services.hotel.desc">Best rates on hotels worldwide, from budget-friendly stays to luxury resorts. Tailored to your preferences.</p><ul class="service-list"><li data-i18n="services.hotel.l1">Worldwide hotel booking</li><li data-i18n="services.hotel.l2">Exclusive corporate rates</li><li data-i18n="services.hotel.l3">Last-minute deals</li><li data-i18n="services.hotel.l4">Luxury resort packages</li><li data-i18n="services.hotel.l5">Group accommodations</li></ul></div>
+      <div class="service-card reveal"><div class="service-icon">&#128737;</div><h3 data-i18n="services.insurance.title">Travel Insurance</h3><p data-i18n="services.insurance.desc">Comprehensive travel insurance plans covering medical emergencies, trip cancellations, lost baggage, and more.</p><ul class="service-list"><li data-i18n="services.insurance.l1">Medical coverage</li><li data-i18n="services.insurance.l2">Trip cancellation</li><li data-i18n="services.insurance.l3">Baggage protection</li><li data-i18n="services.insurance.l4">Emergency assistance</li><li data-i18n="services.insurance.l5">24/7 support</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="destinations">
+  <div class="container">
+    <div class="section-header reveal"><span class="section-label" data-i18n="dest.label">Popular Destinations</span><h2 class="section-title" data-i18n="dest.title">Places Our Travelers Love</h2><p class="section-sub" data-i18n="dest.sub">Discover the most visited destinations by our Kurdish travelers around the world.</p></div>
+    <div class="destinations-grid">
+      <div class="dest-card reveal"><img src="https://images.unsplash.com/photo-1524231757912-21f4fe3a7200?w=500&q=80" alt="Istanbul" loading="lazy" /><div class="dest-overlay"><h4>Istanbul, Turkey</h4><p>47 flights weekly</p></div></div>
+      <div class="dest-card reveal"><img src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=500&q=80" alt="Dubai" loading="lazy" /><div class="dest-overlay"><h4>Dubai, UAE</h4><p>32 flights weekly</p></div></div>
+      <div class="dest-card reveal"><img src="https://images.unsplash.com/photo-1596422846543-75c6fc197f07?w=500&q=80" alt="Kuala Lumpur" loading="lazy" /><div class="dest-overlay"><h4>Kuala Lumpur, Malaysia</h4><p>18 flights weekly</p></div></div>
+      <div class="dest-card reveal"><img src="https://images.unsplash.com/photo-1508009603885-50cf7c579365?w=500&q=80" alt="Bangkok" loading="lazy" /><div class="dest-overlay"><h4>Bangkok, Thailand</h4><p>22 flights weekly</p></div></div>
+      <div class="dest-card reveal"><img src="https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?w=500&q=80" alt="London" loading="lazy" /><div class="dest-overlay"><h4>London, UK</h4><p>15 flights weekly</p></div></div>
+      <div class="dest-card reveal"><img src="https://images.unsplash.com/photo-1578898887932-dce23a595ad4?w=500&q=80" alt="Doha" loading="lazy" /><div class="dest-overlay"><h4>Doha, Qatar</h4><p>20 flights weekly</p></div></div>
+      <div class="dest-card reveal"><img src="https://images.unsplash.com/photo-1514282401047-d79a71a590e8?w=500&q=80" alt="Maldives" loading="lazy" /><div class="dest-overlay"><h4>Maldives</h4><p>25 flights weekly</p></div></div>
+      <div class="dest-card reveal"><img src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=500&q=80" alt="Sulaymaniyah" loading="lazy" /><div class="dest-overlay"><h4>Sulaymaniyah, Kurdistan</h4><p data-i18n="dest.domestic">Domestic & regional</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="testimonials">
+  <div class="container"><div class="section-header reveal"><span class="section-label" data-i18n="test.label">Testimonials</span><h2 class="section-title" data-i18n="test.title">What Our Clients Say</h2><p class="section-sub" data-i18n="test.sub">Real stories from real travelers who trust UFLY.</p></div></div>
+  <div class="testimonials-track" id="testimonialsTrack">
+    <div class="testimonial-card"><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><blockquote data-i18n="test.t1">"UFLY made my trip to Istanbul seamless. From visa to hotel booking, everything was perfect. Highly recommended!"</blockquote><div class="testimonial-author"><div class="avatar">S</div><div class="info"><strong data-i18n="test.t1name">Sara A.</strong><span data-i18n="test.t1loc">Duhok &middot; Traveler</span></div></div></div>
+    <div class="testimonial-card"><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><blockquote data-i18n="test.t2">"Their cargo service is exceptional. I shipped a package from the USA and it arrived in Duhok within a week. Very reliable."</blockquote><div class="testimonial-author"><div class="avatar">K</div><div class="info"><strong data-i18n="test.t2name">Karim R.</strong><span data-i18n="test.t2loc">Erbil &middot; Business</span></div></div></div>
+    <div class="testimonial-card"><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><blockquote data-i18n="test.t3">"Thanks to Uflyco Education, I got admitted to a university in the UK. The team guided me through every step of the process."</blockquote><div class="testimonial-author"><div class="avatar">M</div><div class="info"><strong data-i18n="test.t3name">Miran J.</strong><span data-i18n="test.t3loc">Zakho &middot; Student</span></div></div></div>
+    <div class="testimonial-card"><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><blockquote data-i18n="test.t4">"Best travel agency in Duhok! They helped our family of 6 get Schengen visas in record time. Professional and trustworthy."</blockquote><div class="testimonial-author"><div class="avatar">N</div><div class="info"><strong data-i18n="test.t4name">Narin H.</strong><span data-i18n="test.t4loc">Duhok &middot; Family Traveler</span></div></div></div>
+    <div class="testimonial-card"><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><blockquote data-i18n="test.t5">"I've been using UFLY for all my business travel for 3 years now. Their corporate rates are unbeatable. Fantastic service."</blockquote><div class="testimonial-author"><div class="avatar">D</div><div class="info"><strong data-i18n="test.t5name">Dara S.</strong><span data-i18n="test.t5loc">Erbil &middot; Entrepreneur</span></div></div></div>
+    <!-- Duplicate for infinite scroll -->
+    <div class="testimonial-card"><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><blockquote data-i18n="test.t1">"UFLY made my trip to Istanbul seamless. From visa to hotel booking, everything was perfect. Highly recommended!"</blockquote><div class="testimonial-author"><div class="avatar">S</div><div class="info"><strong data-i18n="test.t1name">Sara A.</strong><span data-i18n="test.t1loc">Duhok &middot; Traveler</span></div></div></div>
+    <div class="testimonial-card"><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><blockquote data-i18n="test.t2">"Their cargo service is exceptional. I shipped a package from the USA and it arrived in Duhok within a week. Very reliable."</blockquote><div class="testimonial-author"><div class="avatar">K</div><div class="info"><strong data-i18n="test.t2name">Karim R.</strong><span data-i18n="test.t2loc">Erbil &middot; Business</span></div></div></div>
+    <div class="testimonial-card"><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><blockquote data-i18n="test.t3">"Thanks to Uflyco Education, I got admitted to a university in the UK. The team guided me through every step."</blockquote><div class="testimonial-author"><div class="avatar">M</div><div class="info"><strong data-i18n="test.t3name">Miran J.</strong><span data-i18n="test.t3loc">Zakho &middot; Student</span></div></div></div>
+  </div>
+</section>
+
+<section class="section" style="padding-bottom: 0;">
+  <div class="container reveal">
+    <div class="cta-banner"><h2 data-i18n="cta.title">Ready for Your Next Journey?</h2><p data-i18n="cta.sub">Let us handle the details. Whether it's a flight, visa, package, or study plan &mdash; we've got you covered.</p><a href="#contact" class="btn-primary" data-i18n="cta.btn">Book a Free Consultation <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></div>
+  </div>
+</section>
+
+<section class="section" id="contact">
+  <div class="container">
+    <div class="section-header reveal"><span class="section-label" data-i18n="contact.label">Contact</span><h2 class="section-title" data-i18n="contact.title">Let's Talk Travel</h2><p class="section-sub" data-i18n="contact.sub">Reach out and let us help you plan your perfect journey.</p></div>
+    <div class="contact-grid">
+      <div class="contact-info-section reveal"><h3 data-i18n="contact.getInTouch">Get in Touch</h3><p data-i18n="contact.help">We're here to help. Contact us via any of the methods below.</p><div class="contact-item"><div class="icon-box">&#128205;</div><div class="detail"><h4 data-i18n="contact.locationLabel">Location</h4><p data-i18n="contact.location">Duhok, Kurdistan Region of Iraq</p></div></div><div class="contact-item"><div class="icon-box">&#128222;</div><div class="detail"><h4 data-i18n="contact.phoneLabel">Phone</h4><p><a href="tel:+9647502354916" data-i18n="contact.phone">+964 750 235 4916</a></p></div></div><div class="contact-item"><div class="icon-box">&#9993;</div><div class="detail"><h4 data-i18n="contact.emailLabel">Email</h4><p><a href="mailto:info@ufly-travel.com" data-i18n="contact.email">info@ufly-travel.com</a></p></div></div><div class="contact-item"><div class="icon-box">&#128336;</div><div class="detail"><h4 data-i18n="contact.hoursLabel">Working Hours</h4><p data-i18n="contact.hours">Sat - Thu: 9:00 AM - 6:00 PM</p></div></div><div class="contact-item"><div class="icon-box">&#128205;</div><div class="detail"><h4 data-i18n="contact.mapLabel">Find Us</h4><a href="https://maps.google.com/?q=Duhok+Kurdistan+Iraq" target="_blank" rel="noopener" data-i18n="contact.mapLink">Open in Google Maps &rarr;</a></div></div></div>
+      <form class="contact-form-section reveal" id="contactForm" onsubmit="handleSubmit(event)"><div class="form-row"><div class="form-group"><label for="name" data-i18n="form.name">Full Name</label><input type="text" id="name" name="name" required data-i18n-placeholder="form.namePlaceholder" /></div><div class="form-group"><label for="phone" data-i18n="form.phone">Phone Number</label><input type="tel" id="phone" name="phone" data-i18n-placeholder="form.phonePlaceholder" /></div></div><div class="form-group"><label for="email" data-i18n="form.email">Email Address</label><input type="email" id="email" name="email" required data-i18n-placeholder="form.emailPlaceholder" /></div><div class="form-group"><label for="service" data-i18n="form.service">Service Interested In</label><select id="service" name="service"><option value="" data-i18n="form.serviceDefault">Select a service...</option><option value="travel" data-i18n="form.serviceTravel">Flight Booking / Travel</option><option value="visa" data-i18n="form.serviceVisa">Visa Assistance</option><option value="cargo" data-i18n="form.serviceCargo">Cargo & Shipping</option><option value="education" data-i18n="form.serviceEdu">Study Abroad</option><option value="hotel" data-i18n="form.serviceHotel">Hotel Booking</option><option value="other" data-i18n="form.serviceOther">Other</option></select></div><div class="form-group"><label for="message" data-i18n="form.message">Your Message</label><textarea id="message" name="message" required data-i18n-placeholder="form.messagePlaceholder"></textarea></div><button type="submit" class="btn-submit" data-i18n="form.send">Send Message <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg></button></form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand"><img src="Logo Ufly.png" alt="UFLY TRAVEL" /><p data-i18n="footer.desc">UFLY TRAVEL is the regional partner of Ufly Global LLC, headquartered in Michigan, USA. We connect Kurdistan to the world through travel, cargo, and education services.</p></div>
+      <div class="footer-col"><h5 data-i18n="footer.quickLinks">Quick Links</h5><ul><li><a href="#home" data-i18n="nav.home">Home</a></li><li><a href="#about" data-i18n="nav.about">About Us</a></li><li><a href="#services" data-i18n="nav.services">Services</a></li><li><a href="#destinations" data-i18n="nav.destinations">Destinations</a></li><li><a href="#testimonials" data-i18n="nav.reviews">Reviews</a></li></ul></div>
+      <div class="footer-col"><h5 data-i18n="footer.services">Services</h5><ul><li><a href="#services" data-i18n="services.travel.title">Uflyco Travel</a></li><li><a href="#services" data-i18n="services.cargo.title">Uflyco Cargo</a></li><li><a href="#services" data-i18n="services.edu.title">Uflyco Education</a></li><li><a href="#services" data-i18n="services.visa.title">Visa Services</a></li><li><a href="#services" data-i18n="services.hotel.title">Hotel Booking</a></li></ul></div>
+      <div class="footer-col"><h5 data-i18n="footer.connect">Connect</h5><ul><li><a href="#">Facebook</a></li><li><a href="#">Instagram</a></li><li><a href="#">WhatsApp</a></li><li><a href="#">Telegram</a></li><li><a href="#">YouTube</a></li></ul></div>
+    </div>
+    <div class="footer-bottom"><p>&copy; 2026 UFLY TRAVEL. <span data-i18n="footer.rights">All rights reserved.</span></p><div class="footer-social"><a href="#" aria-label="Facebook">f</a><a href="#" aria-label="Instagram">ig</a><a href="#" aria-label="WhatsApp">wa</a><a href="#" aria-label="Telegram">tg</a></div></div>
+  </div>
+</footer>
+
+<a href="https://wa.me/9647502354916" class="whatsapp-float" target="_blank" aria-label="WhatsApp">
+  <svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
+</a>
+
+<script>
+// Hero Slideshow - fixed variable shadowing
+(function(){var s=document.getElementById('heroSlideshow'),c=document.getElementById('currentCity'),d=document.getElementById('destDots'),slides=[{name:'Istanbul, Turkey',img:'https://images.unsplash.com/photo-1524231757912-21f4fe3a7200?w=1600&q=80'},{name:'Dubai, UAE',img:'https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=1600&q=80'},{name:'Kuala Lumpur, Malaysia',img:'https://images.unsplash.com/photo-1596422846543-75c6fc197f07?w=1600&q=80'},{name:'Bangkok, Thailand',img:'https://images.unsplash.com/photo-1508009603885-50cf7c579365?w=1600&q=80'},{name:'London, UK',img:'https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?w=1600&q=80'},{name:'Doha, Qatar',img:'https://images.unsplash.com/photo-1578898887932-dce23a595ad4?w=1600&q=80'},{name:'Maldives',img:'https://images.unsplash.com/photo-1514282401047-d79a71a590e8?w=1600&q=80'},{name:'Sulaymaniyah, Kurdistan',img:'https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=1600&q=80'}],current=0,timer;slides.forEach(function(slide,i){var el=document.createElement('div');el.className='hero-slide'+(0===i?' active':'');el.style.backgroundImage='url('+slide.img+')';s.appendChild(el);var dot=document.createElement('button');dot.className='dest-dot'+(0===i?' active':'');dot.addEventListener('click',(function(idx){return function(){goTo(idx)}})(i));d.appendChild(dot)});function goTo(idx){s.querySelectorAll('.hero-slide').forEach(function(el){el.classList.remove('active')});d.querySelectorAll('.dest-dot').forEach(function(el){el.classList.remove('active')});s.children[idx].classList.add('active');d.children[idx].classList.add('active');current=idx;c.textContent=slides[idx].name}function next(){goTo((current+1)%slides.length)}function startTimer(){timer=setInterval(next,5000)}var hero=document.querySelector('.hero');hero.addEventListener('mouseenter',function(){clearInterval(timer)});hero.addEventListener('mouseleave',startTimer);startTimer()})();
+
+// Navbar scroll effect
+(function(){var nav=document.getElementById('navbar'),busy=false;window.addEventListener('scroll',function(){if(!busy){window.requestAnimationFrame(function(){nav.classList.toggle('scrolled',window.scrollY>60);busy=false});busy=true}})})();
+
+// Mobile menu
+(function(){var btn=document.getElementById('hamburger'),menu=document.getElementById('mobileMenu'),overlay=document.getElementById('mobileOverlay');function toggle(show){var open=show!==undefined?show:!menu.classList.contains('open');menu.classList.toggle('open',open);overlay.classList.toggle('show',open);btn.classList.toggle('active',open);document.body.style.overflow=open?'hidden':''}btn.addEventListener('click',function(){toggle()});overlay.addEventListener('click',function(){toggle(false)});window.closeMenu=function(){toggle(false)}})();
+
+// Scroll reveal animations - FIXED: iterate elements individually
+(function(){var observer=new IntersectionObserver(function(entries){entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('visible')}})},{threshold:0.1,rootMargin:'0px 0px -50px 0px'});var els=document.querySelectorAll('.reveal, .reveal-left, .reveal-right');els.forEach(function(el){observer.observe(el)})})();
+
+// Cursor glow
+(function(){var glow=document.getElementById('cursorGlow');if(!glow)return;var mx=-400,my=-400,busy=false;document.addEventListener('mousemove',function(e){mx=e.clientX;my=e.clientY;if(!busy){window.requestAnimationFrame(function(){glow.style.left=mx+'px';glow.style.top=my+'px';busy=false});busy=true}});document.addEventListener('mouseleave',function(){glow.style.opacity='0'});document.addEventListener('mouseenter',function(){glow.style.opacity='1'})})();
+
+// Form submit handler
+function handleSubmit(e){e.preventDefault();var btn=e.target.querySelector('.btn-submit'),orig=btn.innerHTML;btn.innerHTML='&#10003; Message Sent!';btn.style.background='linear-gradient(135deg, #22C55E, #16A34A)';setTimeout(function(){btn.innerHTML=orig;btn.style.background='';e.target.reset()},3000)}
+
+// Loader hide
+window.addEventListener('load',function(){setTimeout(function(){var el=document.getElementById('loader');if(el)el.classList.add('hidden')},600)});
+
+// Smooth scroll for anchor links
+document.querySelectorAll('a[href^="#"]').forEach(function(a){a.addEventListener('click',function(e){var href=this.getAttribute('href');if(href==='#')return;var target=document.querySelector(href);if(target){e.preventDefault();target.scrollIntoView({behavior:'smooth',block:'start'})}})});
+
+// Multi-language system
+(function(){var translations={ku:{'nav.home':'مال‌وه‌ڕه‌وه','nav.about':'ده‌رباره‌','nav.services':'خزمه‌تگوزاری','nav.destinations':'شوێنه‌کان','nav.reviews':'به‌سه‌رهاتنه‌کان','nav.contact':'په‌یوه‌ندی بکه','hero.badge':'ئاژانسی گه‌شتیاری پێشه‌نگ','hero.sub':'گه‌شتی به‌ ئاسانی، بارگه‌ی باوه‌ڕپێکراو، و ڕاوێژکاری په‌روه‌رده‌یی جه‌یه‌انی به‌دڵنیاییه‌وه — هه‌مووی له‌ ژێر سایه‌ی یه‌ک سه‌قف. بنکه‌مان له‌ دۆهۆکه‌، خزمه‌تی جه‌یه‌ان ده‌که‌ین.','hero.explore':'خزمه‌تگوزارییه‌کان ببینن','hero.getInTouch':'په‌یوه‌ندی بکه','hero.viewMap':'له‌ گووگڵ ببینه','hero.viewMapText':'له‌ گووگڵ مابس ببینن','hero.exploring':'گه‌ڕان','stats.travelers':'گه‌شتیارانی دڵخۆش','stats.partners':'هاوبه‌شانی جه‌یه‌انی','stats.years':'ساڵان ئه‌زمون','stats.destinations':'شوێنی گه‌شتیاری','about.label':'ده‌رباره‌ی ئێمه','about.title':'به‌رزکردنه‌وه‌ی گه‌شت له‌ 2009‌وه','about.sub':'ئێمه ته‌نها ئاژانسی گه‌شتیاری نین — ئێمه په‌یوه‌ندی جه‌یه‌انی تۆین بۆ گه‌شت، بار، و په‌روه‌رده‌.','about.expYears':'ساڵان ئه‌زمون','about.heading':'هاوبه‌شتی باوه‌ڕپێکراو له‌ گواسته‌وه‌ی جه‌یه‌انیدا','about.p1':'UFLY TRAVEL ئاژانسه‌که‌ی گه‌شتیاری یه‌ پێشه‌نگه‌ له‌ دۆهۆک، هه‌رێما کوردستانی عێراقدا. ئێمه تایبه‌تمه‌ندین له‌ بلێته‌کانی فڕۆکه‌ی نێوده‌وڵه‌تی، وه‌رگرتنی ڤیزا، هۆتێل، بارگه‌ی باری بازرگانی، و ڕێنمایی خوێندن له‌ وڵاته‌کانی ده‌ره‌وه‌. وه‌ک هاوبه‌شی هه‌رێمی Ufly Global LLC له‌ میشیگان، ئه‌مریکا، ئێمه به‌رگی گۆڕینی نێوان ڕۆژهه‌ڵاتی ناوه‌ڕاست و جه‌یه‌انین.','about.p2':'گه‌ر بۆ پشووی خێزانی، گه‌ورانگۆیی کار، بارگه‌ی بازرگانی یان خوێندن له‌ وڵاته‌کانی ده‌ره‌وه‌ ده‌بیت — تیمی پڕۆفێشناڵه‌کانمان هه‌موو گه‌شتێک به‌ ئاسانی، بێ مه‌ترسی و له‌بیرنهراوێ ده‌که‌ن.','about.f1':'بلێتی فڕۆکه‌','about.f2':'وه‌رگرتنی ڤیزا','about.f3':'بار و گواستنه‌وه','about.f4':'ڕاوێژکاری په‌روه‌رده‌یی','about.f5':'هۆتێل','about.f6':'پاکێجی گه‌شتیاری','services.label':'ئه‌وه‌ی پیێشکه‌ش ده‌که‌ین','services.title':'خزمه‌تگوزاری گه‌شتیاری فراوان','services.sub':'له‌ بلێتی فڕۆکه‌ تا خوێندن له‌ ده‌ره‌وه — هه‌موو ئه‌وه‌ی پیویسته‌ له‌ یه‌ک شوێن.','services.travel.title':'Uflyco Travel','services.travel.desc':'بلێته‌کانی فڕۆکه‌ی نێوده‌وڵه‌تی، یارمه‌تی ڤیزا، پاکێجه‌کانی گه‌شت و گه‌ڕان، و خزمه‌تگوزاری گه‌شتی کار له‌ کۆمپانیا و تاکه‌کان.','services.travel.l1':'بلێتی فڕۆکه‌','services.travel.l2':'پشتیوانی داواکاری ڤیزا','services.travel.l3':'پاکێجی گه‌شت و پشوو','services.travel.l4':'به‌ڕێوه‌بردنی گه‌شتی کار','services.travel.l5':'هۆتێل','services.cargo.title':'Uflyco Cargo','services.cargo.desc':'بارگه‌ی بازرگانی نێوده‌وڵه‌تی و ناردنی پاکێج له‌ ئه‌مریکا، ئهوروپا، کەنەدا و ده‌ره‌وه‌ بۆ کوردستان و عێراق.','services.cargo.l1':'بارگه‌ی هه‌وایی و ده‌ریایی','services.cargo.l2':'ناردنی پاکێج','services.cargo.l3':'پاککردنه‌وه‌ی گومرگ','services.cargo.l4':'بەدواداچوون و بیمه','services.cargo.l5':'گه‌یاندنی به‌ر ده‌رگا','services.edu.title':'Uflyco Education','services.edu.desc':'وه‌رگرتنی زانکۆ، ڤیزای خوێندکار، خوێندنی به‌خشا، و ڕێنمایی خوێندن له‌ وڵاته‌کانی ده‌ره‌وه‌ بۆ خوێندکارانی به‌دوای په‌روه‌رده‌ی جه‌یه‌انیدا.','services.edu.l1':'وه‌رگرتنی زانکۆ','services.edu.l2':'ڕێنمایی ڤیزای خوێندکار','services.edu.l3':'پشتیوانی خوێندنی به‌خشا','services.edu.l4':'بیمه‌ی ته‌ندروستی','services.edu.l5':'ڕاوێژکاری په‌روه‌رده‌یی','services.visa.title':'خزمه‌تگوزاری ڤیزا','services.visa.desc':'یارمه‌تی داواکاری ڤیزا بۆ شینگین، به‌ریتانیا، ئه‌مریکا، تورکیا، ئیمارات و زۆر شوێنی تر له‌ سهراسه‌ری جه‌یه‌اندا.','services.visa.l1':'ڤیزای شینگین','services.visa.l2':'ڤیزای ئه‌مریکا و به‌ریتانیا','services.visa.l3':'ڤیزای تورکیا','services.visa.l4':'ڤیزای ئیمارات و که‌ند','services.visa.l5':'پێداچوونەوه‌ی به‌ڵگه‌نامه‌کانی ڤیزا','services.hotel.title':'هۆتێل','services.hotel.desc':'باشترین نرخ له‌ هۆتێله‌کانی جه‌یه‌اندا، له‌ مانەوه‌ی ئابووری تا ڕیزۆرت و لۆکس.','services.hotel.l1':'هۆتێلی جه‌یه‌انی','services.hotel.l2':'نرخی تایبه‌تی کۆمپانیا','services.hotel.l3':'دیلی دوا کات','services.hotel.l4':'پاکێجی ڕیزۆرت','services.hotel.l5':'مانه‌وه‌ی کۆمه‌ڵی','services.insurance.title':'بیمه‌ی گه‌شتیاری','services.insurance.desc':'بیمه‌ی گه‌شتیاری بۆ نه‌خۆشی، نه‌جه‌وتنی گه‌شت، بزرانی بار و زیاتر.','services.insurance.l1':'داککشانی پزیشکی','services.insurance.l2':'نه‌جه‌وتنی گه‌شت','services.insurance.l3':'پاراستنی بار','services.insurance.l4':'یارمه‌تی فه‌وری','services.insurance.l5':'پشتیوانی 24/7','dest.label':'شوێنه‌کانی گه‌شتیاری','dest.title':'شوێنه‌ی خۆشه‌ویستی گه‌شتیاره‌کانمان','dest.sub':'شوێنه‌ی زۆرترین سه‌ردانی گه‌شتیاره‌کانی کورد له‌ سهراسه‌ری جه‌یه‌اندا.','dest.domestic':'ناوخۆیی و هه‌رێمی','test.label':'بابه‌تەکان','test.title':'ئه‌وه‌ی که‌سێکه‌کانمان ده‌ڵێن','test.sub':'چیرۆكی ڕاستەقینەی گەشتیاران کە پشتیوانەکەن بە UFLY.','test.t1':'UFLY گه‌شتی منی به‌ ئاسانی کرد. له‌ ڤیزا تا هۆتێل، ههموو شتێک تەواو بوو. زۆر پێشنیاری ده‌کەم!','test.t1name':'سارا عه‌.','test.t1loc':'دەهۆک · گەشتیار','test.t2':'خزمه‌تگوزاری بارگه‌ی زۆر باشه. پاکێجێكم له‌ ئه‌مریکاوه‌ نارد و له‌ ماوه‌ی هه‌فته‌یه‌كدا گه‌یشته‌ دەهۆک. زۆر باوه‌ڕپێکراوه.','test.t2name':'کەریم ر.','test.t2loc':'هەولێر · کارگەر','test.t3':'به‌ هوکاری Uflyco Education، له‌ زانکۆیه‌ك له‌ به‌ریتانیا وهرگیرام. تیمه‌که‌ لهم ڕێنمایی کردن له‌ ههموو هه‌نگاوه‌كردا.','test.t3name':'میران ج.','test.t3loc':'زاخۆ · خوێندکار','test.t4':'باشترین ئاژانسی گه‌شتیاری له‌ دەهۆک! یارمه‌تی خێزانه‌که‌مانیان دا له‌ 6 که‌س ڤیزای شینگین وهرگرن له‌ ماوه‌ی کاته‌کی که‌مدا. پیشه‌یی و متمانه‌پێکراو.','test.t4name':'نارین ح.','test.t4loc':'دەهۆک · گەشتیاری خێزانی','test.t5':'من 3 ساڵه UFLY بۆ ههموو گه‌شتی کاره‌کانم به‌کارده‌هێنم. نرخه‌کانیان بێ هاوپێچه. خزمه‌تگوزاری زۆر باشه.','test.t5name':'دارا س.','test.t5loc':'هەولێر · خاوەنکار','cta.title':'ئاماده‌یت بۆ گه‌شتی داهاتووت؟','cta.sub':'با ئێمه به‌ڕێوه‌ی وردی بکه‌ین. گه‌ر بلێتی فڕۆکه‌، ڤیزا، پاکێج یان پلانی خوێندن — ئێمه ههمووی بۆ دابین ده‌که‌ین.','cta.btn':'ڕاوێژکاری به‌لاش بگرن','contact.label':'په‌یوه‌ندی','contact.title':'با باسی گه‌شت بکه‌ین','contact.sub':'په‌یوه‌ندی بکه‌ و با یارمه‌تیت بده‌ین له‌ پلانی گه‌شته‌که‌ت.','contact.getInTouch':'په‌یوه‌ندی بکه','contact.help':'ئێمه له‌مه‌دا بۆ یارمه‌تیت. به‌ هه‌ر ڕێگایه‌ك بۆمان بنووسه.','contact.locationLabel':'شوێن','contact.location':'دەهۆک، هه‌رێمی کوردستانی عێراق','contact.phoneLabel':'ته‌له‌فۆن','contact.phone':'+964 750 235 4916','contact.emailLabel':'ئیمه‌یل','contact.email':'info@ufly-travel.com','contact.hoursLabel':'کاتژمێری کار','contact.hours':'شه‌ممه - پێنج: 9:00 - 18:00','contact.mapLabel':'شوێنی خۆمان','contact.mapLink':'له‌ گووگڵ مابس بکه‌ره‌وه ←','form.name':'ناوی ته‌واو','form.namePlaceholder':'ناوی ته‌واوی خۆت بنووسه','form.phone':'ژماره‌ی ته‌له‌فۆن','form.phonePlaceholder':'+964 ...','form.email':'ئیمه‌یل','form.emailPlaceholder':'you@example.com','form.service':'خزمه‌تگوزاری حه‌زی پێ ده‌که‌یت','form.serviceDefault':'خزمه‌تگوزارییه‌ك هه‌ڵبژێره...','form.serviceTravel':'بلێتی فڕۆکه / گه‌شت','form.serviceVisa':'وه‌رگرتنی ڤیزا','form.serviceCargo':'بار و گواستنه‌وه','form.serviceEdu':'خوێندن له‌ ده‌ره‌وه','form.serviceHotel':'هۆتێل','form.serviceOther':'تر','form.message':'په‌یامه‌که‌ت','form.messagePlaceholder':'ده‌رباره‌ی پلانی گه‌شته‌که‌ت بۆمان بنووسه...','form.send':'په‌یامه‌که بنێره','footer.desc':'UFLY TRAVEL هاوبه‌شی هه‌رێمی Ufly Global LLC له‌ میشیگان، ئه‌مریکا. ئێمه کوردستان به‌ جه‌یه‌ان ده‌گه‌یێنین له‌ ڕێگای خزمه‌تگوزاری گه‌شت، بار و په‌روه‌رده‌.','footer.quickLinks':'لینکی خێرا','footer.services':'خزمه‌تگوزاری','footer.connect':'په‌یوه‌ندی','footer.rights':'ههموو مافه‌کانی پارێزراون.'},ar:{'nav.home':'الرئيسية','nav.about':'من نحن','nav.services':'الخدمات','nav.destinations':'الوجهات','nav.reviews':'التقييمات','nav.contact':'اتصل بنا','hero.badge':'وكالة سفر فاخرة','hero.sub':'اكتشف سفراً سهلاً، وشحناً موثوقاً، واستشارات تعليمية عالمية &mdash; كل ذلك تحت سقف واحد. مقرنا في دهوك، نخدم العالم.','hero.explore':'استكشف الخدمات','hero.getInTouch':'تواصل معنا','hero.viewMap':'اعرض على خرائط جوجل','hero.viewMapText':'اعرض على خرائط جوجل','hero.exploring':'يستكشف','stats.travelers':'مسافرون سعداء','stats.partners':'شركاء عالميون','stats.years':'سنوات خبرة','stats.destinations':'وجهات','about.label':'من نحن','about.title':'نرتقي بالسفر منذ 2009','about.sub':'نحن أكثر من وكالة سفر &mdash; نحن اتصالك العالمي بالسفر والشحن والتعليم.','about.expYears':'سنوات من التميز','about.heading':'شريكك الموثوق في التنقل العالمي','about.p1':'UFLY TRAVEL هي وكالة سفر رائدة في دهوك، إقليم كردستان العراق. نحن متخصصون في تذاكر الطيران الدولية، التأشيرات، حجوزات الفنادق، الشحن، والاستشارات التعليمية للدراسة في الخارج. بصفتنا الشريك الإقليمي لشركة Ufly Global LLC (ميشيغان، أمريكا)، نسد الفجوة بين الشرق الأوسط والعالم.','about.p2':'سواء كنت تخطط لعطلة عائلية، توسيع عملك، شحن بضائع، أو متابعة تعليمك في الخارج &mdash; فريقنا من المحترفين يضمن لك رحلة سلسة وآمنة لا تُنسى.','about.f1':'حجوزات طيران','about.f2':'مساعدة في التأشيرات','about.f3':'شحن بضائع','about.f4':'استشارات تعليمية','about.f5':'حجوزات فنادق','about.f6':'باقات سياحية','services.label':'ماذا نقدم','services.title':'حلول سفر شاملة','services.sub':'من تذاكر الطيران إلى الدراسة في الخارج &mdash; كل ما تحتاجه في مكان واحد.','services.travel.title':'سفر Uflyco','services.travel.desc':'تذاكر طيران دولية، مساعدة في التأشيرات، باقات سياحية، وحلول سفر الأعمال للأفراد والمجموعات.','services.travel.l1':'حجز تذاكر طيران','services.travel.l2':'دعم تقديم التأشيرة','services.travel.l3':'باقات سياحية وعطلات','services.travel.l4':'إدارة سفر الأعمال','services.travel.l5':'حجوزات فنادق','services.cargo.title':'شحن Uflyco','services.cargo.desc':'شحن دولي وتحويل طرود من أمريكا وأوروبا وكندا إلى كردستان والعراق.','services.cargo.l1':'شحن جوي وبحري','services.cargo.l2':'تحويل طرود','services.cargo.l3':'تخليص جمركي','services.cargo.l4':'تتبع وتأمين','services.cargo.l5':'توصيل إلى الباب','services.edu.title':'تعليم Uflyco','services.edu.desc':'قبول جامعي، تأشيرات طلابية، منح دراسية، واستشارات للدراسة في الخارج.','services.edu.l1':'قبول جامعي','services.edu.l2':'توجيه تأشيرة طالب','services.edu.l3':'دعم المنح','services.edu.l4':'تأمين صحي','services.edu.l5':'استشارات تعليمية','services.visa.title':'خدمات التأشيرات','services.visa.desc':'مساعدة شاملة في التأشيرات لشنغن، بريطانيا، أمريكا، تركيا، الإمارات، وغيرها.','services.visa.l1':'تأشيرات شنغن','services.visa.l2':'تأشيرات أمريكا وبريطانيا','services.visa.l3':'تأشيرات تركيا','services.visa.l4':'تأشيرات الإمارات والخليج','services.visa.l5':'مراجعة مستندات التأشيرة','services.hotel.title':'حجوزات فنادق','services.hotel.desc':'أفضل الأسعار للفنادق حول العالم، من اقتصادية إلى منتجعات فاخرة.','services.hotel.l1':'حجز فنادق عالمي','services.hotel.l2':'أسعار مؤسسية حصرية','services.hotel.l3':'عروض اللحظة الأخيرة','services.hotel.l4':'باقات منتجعات فاخرة','services.hotel.l5':'إقامات جماعية','services.insurance.title':'تأمين سفر','services.insurance.desc':'تغطية شاملة للطوارئ الطبية، إلغاء الرحلات، فقدان الأمتعة، والمزيد.','services.insurance.l1':'تغطية طبية','services.insurance.l2':'إلغاء رحلة','services.insurance.l3':'حماية أمتعة','services.insurance.l4':'مساعدة طارئة','services.insurance.l5':'دعم 24/7','dest.label':'الوجهات الشهيرة','dest.title':'الأماكن التي يحبها مسافرونا','dest.sub':'اكتشف الوجهات الأكثر زيارة من قبل مسافرينا الكرد حول العالم.','dest.domestic':'محلي وإقليمي','test.label':'التقييمات','test.title':'ماذا يقول عملاؤنا','test.sub':'قصص حقيقية من مسافرين حقيقيين يثقون بـ UFLY.','test.t1':'"لقد جعلت UFLY رحلتي إلى إسطنبول سلسة. من التأشيرة إلى حجز الفندق، كل شيء كان مثالياً. أنصح بها بشدة!"','test.t1name':'سارة أ.','test.t1loc':'دهوك &middot; مسافرة','test.t2':'"خدمة الشحن استثنائية. شحنت طرداً من أمريكا ووصل إلى دهوك خلال أسبوع. موثوقة جداً."','test.t2name':'كريم ر.','test.t2loc':'أربيل &middot; أعمال','test.t3':'"بفضل Uflyco Education، تم قبولي في جامعة ببريطانيا. الفريق وجهني بكل خطوة."','test.t3name':'ميران ج.','test.t3loc':'زاخو &middot; طالب','test.t4':'"أفضل وكالة سفر في دهوك! ساعدوا عائلتي بـ6 أفراد للحصول على تأشيرات شنغن بوقت قياسي. احترافية وموثوقة."','test.t4name':'نارين ح.','test.t4loc':'دهوك &middot; مسافرة عائلية','test.t5':'"أستخدم UFLY لجميع رحلات عملي منذ 3 سنوات. أسعارهم المؤسسية لا تُقاوم. خدمة رائعة."','test.t5name':'دارا س.','test.t5loc':'أربيل &middot; رائد أعمال','cta.title':'هل أنت مستعد لرحلتك القادمة؟','cta.sub':'دعنا نتولى التفاصيل. سواء كانت رحلة، تأشيرة، شحنة، أو خطة دراسية &mdash; نحن نوفر لك كل ما تحتاج.','cta.btn':'احجز استشارة مجانية','contact.label':'اتصل بنا','contact.title':'لنتحدث عن السفر','contact.sub':'تواصل معنا ودعنا نساعدك في تخطيط رحلتك المثالية.','contact.getInTouch':'ابق على تواصل','contact.help':'نحن هنا للمساعدة. اتصل بنا عبر أي من الطرق أدناه.','contact.locationLabel':'الموقع','contact.location':'دهوك، إقليم كردستان العراق','contact.phoneLabel':'الهاتف','contact.phone':'+964 750 235 4916','contact.emailLabel':'البريد الإلكتروني','contact.email':'info@ufly-travel.com','contact.hoursLabel':'ساعات العمل','contact.hours':'السبت - الخميس: 9:00 صباحاً - 6:00 مساءً','contact.mapLabel':'موقعنا','contact.mapLink':'فتح في خرائط جوجل ←','form.name':'الاسم الكامل','form.namePlaceholder':'أدخل اسمك الكامل','form.phone':'رقم الهاتف','form.phonePlaceholder':'+964 ...','form.email':'البريد الإلكتروني','form.emailPlaceholder':'you@example.com','form.service':'الخدمة المطلوبة','form.serviceDefault':'اختر خدمة...','form.serviceTravel':'حجز طيران / سفر','form.serviceVisa':'المساعدة في التأشيرة','form.serviceCargo':'شحن بضائع','form.serviceEdu':'الدراسة بالخارج','form.serviceHotel':'حجز فندق','form.serviceOther':'أخرى','form.message':'رسالتك','form.messagePlaceholder':'أخبرنا عن خطط سفرك...','form.send':'إرسال الرسالة','footer.desc':'UFLY TRAVEL هي الشريك الإقليمي لشركة Ufly Global LLC، ومقرها في ميشيغان، الولايات المتحدة. نحن نربط كردستان بالعالم عبر السفر والشحن والتعليم.','footer.quickLinks':'روابط سريعة','footer.services':'الخدمات','footer.connect':'تواصل معنا','footer.rights':'جميع الحقوق محفوظة.'},en:{}};translations.en={'nav.home':'Home','nav.about':'About','nav.services':'Services','nav.destinations':'Destinations','nav.reviews':'Reviews','nav.contact':'Contact Us','hero.badge':'Premium Travel Agency','hero.sub':'Discover seamless travel, reliable cargo shipping, and world-class education consulting &mdash; all under one roof. Based in Duhok, serving the globe.','hero.explore':'Explore Services','hero.getInTouch':'Get in Touch','hero.viewMap':'View on Google Maps','hero.viewMapText':'View on Google Maps','hero.exploring':'Exploring','stats.travelers':'Happy Travelers','stats.partners':'Global Partners','stats.years':'Years Experience','stats.destinations':'Destinations','about.label':'About Us','about.title':'Elevating Travel Since 2009','about.sub':'We\'re more than a travel agency &mdash; we\'re your global connection for travel, cargo, and education.','about.expYears':'Years of Excellence','about.heading':'Your Trusted Partner in Global Mobility','about.p1':'UFLY TRAVEL is a premier travel agency headquartered in Duhok, Kurdistan Region of Iraq. We specialize in international flight tickets, visa processing, hotel bookings, cargo shipping, and study abroad consulting. As the regional partner of Ufly Global LLC (Michigan, USA), we bridge the gap between the Middle East and the world.','about.p2':'Whether you\'re planning a family vacation, expanding your business, shipping goods, or pursuing education overseas &mdash; our team of experienced professionals ensures every journey is smooth, safe, and memorable.','about.f1':'Flight Bookings','about.f2':'Visa Assistance','about.f3':'Cargo & Shipping','about.f4':'Education Consulting','about.f5':'Hotel Reservations','about.f6':'Tour Packages','services.label':'What We Offer','services.title':'Comprehensive Travel Solutions','services.sub':'From flight tickets to study abroad &mdash; everything you need in one place.','services.travel.title':'Uflyco Travel','services.travel.desc':'International airline tickets, visa assistance, tour packages, and business travel solutions for individuals and groups.','services.travel.l1':'Flight ticket booking','services.travel.l2':'Visa application support','services.travel.l3':'Tour packages & holidays','services.travel.l4':'Business travel management','services.travel.l5':'Hotel reservations','services.cargo.title':'Uflyco Cargo','services.cargo.desc':'International cargo shipping and package forwarding from the USA, Europe, Canada, and beyond to Kurdistan and Iraq.','services.cargo.l1':'Air & sea freight','services.cargo.l2':'Package forwarding','services.cargo.l3':'Customs clearance','services.cargo.l4':'Tracking & insurance','services.cargo.l5':'Door-to-door delivery','services.edu.title':'Uflyco Education','services.edu.desc':'University admissions, student visas, scholarships, and study abroad counseling for students seeking global education.','services.edu.l1':'University admissions','services.edu.l2':'Student visa guidance','services.edu.l3':'Scholarship support','services.edu.l4':'Health insurance','services.edu.l5':'Education consulting','services.visa.title':'Visa Services','services.visa.desc':'Comprehensive visa application assistance for Schengen, UK, USA, Turkey, UAE, and many other destinations worldwide.','services.visa.l1':'Schengen visas','services.visa.l2':'US & UK visas','services.visa.l3':'Turkish visas','services.visa.l4':'UAE & Gulf visas','services.visa.l5':'Visa document review','services.hotel.title':'Hotel Bookings','services.hotel.desc':'Best rates on hotels worldwide, from budget-friendly stays to luxury resorts. Tailored to your preferences.','services.hotel.l1':'Worldwide hotel booking','services.hotel.l2':'Exclusive corporate rates','services.hotel.l3':'Last-minute deals','services.hotel.l4':'Luxury resort packages','services.hotel.l5':'Group accommodations','services.insurance.title':'Travel Insurance','services.insurance.desc':'Comprehensive travel insurance plans covering medical emergencies, trip cancellations, lost baggage, and more.','services.insurance.l1':'Medical coverage','services.insurance.l2':'Trip cancellation','services.insurance.l3':'Baggage protection','services.insurance.l4':'Emergency assistance','services.insurance.l5':'24/7 support','dest.label':'Popular Destinations','dest.title':'Places Our Travelers Love','dest.sub':'Discover the most visited destinations by our Kurdish travelers around the world.','dest.domestic':'Domestic & regional','test.label':'Testimonials','test.title':'What Our Clients Say','test.sub':'Real stories from real travelers who trust UFLY.','test.t1':'"UFLY made my trip to Istanbul seamless. From visa to hotel booking, everything was perfect. Highly recommended!"','test.t1name':'Sara A.','test.t1loc':'Duhok &middot; Traveler','test.t2':'"Their cargo service is exceptional. I shipped a package from the USA and it arrived in Duhok within a week. Very reliable."','test.t2name':'Karim R.','test.t2loc':'Erbil &middot; Business','test.t3':'"Thanks to Uflyco Education, I got admitted to a university in the UK. The team guided me through every step of the process."','test.t3name':'Miran J.','test.t3loc':'Zakho &middot; Student','test.t4':'"Best travel agency in Duhok! They helped our family of 6 get Schengen visas in record time. Professional and trustworthy."','test.t4name':'Narin H.','test.t4loc':'Duhok &middot; Family Traveler','test.t5':'"I\'ve been using UFLY for all my business travel for 3 years now. Their corporate rates are unbeatable. Fantastic service."','test.t5name':'Dara S.','test.t5loc':'Erbil &middot; Entrepreneur','cta.title':'Ready for Your Next Journey?','cta.sub':'Let us handle the details. Whether it\'s a flight, visa, package, or study plan &mdash; we\'ve got you covered.','cta.btn':'Book a Free Consultation','contact.label':'Contact','contact.title':'Let\'s Talk Travel','contact.sub':'Reach out and let us help you plan your perfect journey.','contact.getInTouch':'Get in Touch','contact.help':'We\'re here to help. Contact us via any of the methods below.','contact.locationLabel':'Location','contact.location':'Duhok, Kurdistan Region of Iraq','contact.phoneLabel':'Phone','contact.phone':'+964 750 235 4916','contact.emailLabel':'Email','contact.email':'info@ufly-travel.com','contact.hoursLabel':'Working Hours','contact.hours':'Sat - Thu: 9:00 AM - 6:00 PM','contact.mapLabel':'Find Us','contact.mapLink':'Open in Google Maps &rarr;','form.name':'Full Name','form.namePlaceholder':'Enter your full name','form.phone':'Phone Number','form.phonePlaceholder':'+964 ...','form.email':'Email Address','form.emailPlaceholder':'you@example.com','form.service':'Service Interested In','form.serviceDefault':'Select a service...','form.serviceTravel':'Flight Booking / Travel','form.serviceVisa':'Visa Assistance','form.serviceCargo':'Cargo & Shipping','form.serviceEdu':'Study Abroad','form.serviceHotel':'Hotel Booking','form.serviceOther':'Other','form.message':'Your Message','form.messagePlaceholder':'Tell us about your travel plans...','form.send':'Send Message','footer.desc':'UFLY TRAVEL is the regional partner of Ufly Global LLC, headquartered in Michigan, USA. We connect Kurdistan to the world through travel, cargo, and education services.','footer.quickLinks':'Quick Links','footer.services':'Services','footer.connect':'Connect','footer.rights':'All rights reserved.'};var rtlLangs=['ar'];function applyLang(lang){var dict=translations[lang];if(!dict)return;document.querySelectorAll('[data-i18n]').forEach(function(el){var key=el.getAttribute('data-i18n');if(dict[key])el.innerHTML=dict[key]});document.querySelectorAll('[data-i18n-placeholder]').forEach(function(el){var key=el.getAttribute('data-i18n-placeholder');if(dict[key])el.placeholder=dict[key]});document.querySelectorAll('select option[data-i18n]').forEach(function(el){var key=el.getAttribute('data-i18n');if(dict[key])el.textContent=dict[key]});var isRtl=rtlLangs.indexOf(lang)!==-1;document.body.classList.toggle('rtl',isRtl);document.documentElement.dir=isRtl?'rtl':'ltr';document.documentElement.lang=lang;document.querySelectorAll('.lang-btn').forEach(function(btn){btn.classList.toggle('active',btn.getAttribute('data-lang')===lang)});localStorage.setItem('ufly_lang',lang)}document.querySelectorAll('.lang-btn').forEach(function(btn){btn.addEventListener('click',function(){var lang=this.getAttribute('data-lang');applyLang(lang)})});var saved=localStorage.getItem('ufly_lang')||'ku';applyLang(saved)})();
+</script>
+</body>
+</html>
